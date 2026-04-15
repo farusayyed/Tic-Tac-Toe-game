@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tic Tac Toe</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="startScreen">
+    <h1>Tic Tac Toe</h1>
+    <input type="text" id="playerName1" placeholder="Enter Player 1 Name" />
+    <input type="text" id="playerName2" placeholder="Enter Player 2 Name" style="display:none;" />
+    <div class="mode-select">
+      <label><input type="radio" name="mode" value="computer" checked /> Vs Computer</label>
+      <label><input type="radio" name="mode" value="player" /> Vs Player</label>
+    </div>
+    
+    <div class="difficulty-select" id="difficultySelect">
+      <h4>Difficulty Level</h4>
+      <div class="difficulty-options">
+        <label><input type="radio" name="difficulty" value="easy" checked /> Easy</label>
+        <label><input type="radio" name="difficulty" value="medium" /> Medium</label>
+        <label><input type="radio" name="difficulty" value="hard" /> Hard</label>
+      </div>
+    </div>
+    <div class="start-actions">
+      <button id="startBtn" class="btn">Start Game</button>
+      <button id="frontResultsBtn" class="btn btn-secondary" type="button">Results</button>
+    </div>
+  </div>
+
+  <div id="vsScreen" class="vs-screen" style="display:none;">
+    <div class="vs-container">
+      <div class="player1-info">
+        <div class="player-name" id="player1Display"></div>
+        <div class="player-symbol">X</div>
+      </div>
+      <div class="vs-divider">
+        <div class="vs-text">VS</div>
+        <div class="vs-glow"></div>
+      </div>
+      <div class="player2-info">
+        <div class="player-name" id="player2Display"></div>
+        <div class="player-symbol">O</div>
+      </div>
+    </div>
+    <div class="vs-particles"></div>
+  </div>
+
+  <div id="gameArea" class="game-area" style="display:none;">
+    <button id="toggleLeaderboardBtn" class="lb-toggle" title="Show results">🏆 Results</button>
+    <div id="timer"></div>
+    <div id="gameBoard" class="board"></div>
+    <div id="status" class="status"></div>
+    <div id="winnerMessage" class="winner-message" style="display:none;"></div>
+    <button id="restartBtn" class="btn">Restart</button>
+  </div>
+
+  <div id="leaderboard" class="leaderboard" style="display:none;">
+    <h3>Leaderboard</h3>
+    <table class="lb-table"></table>
+    <button class="clear-btn">Clear Leaderboard</button>
+  </div>
+
+  <div id="centeredLeaderboard" class="centered-leaderboard" style="display:none;">
+    <div class="centered-lb-content">
+      <button class="lb-close" title="Close">✖</button>
+      <h3>🏆 Game Results 🏆</h3>
+      <div class="stats-tabs">
+        <button class="tab-btn active" data-tab="leaderboard">Leaderboard</button>
+        <button class="tab-btn" data-tab="statistics">Statistics</button>
+        <button class="tab-btn" data-tab="achievements">Achievements</button>
+        <button class="tab-btn" data-tab="history">History</button>
+      </div>
+      
+      <div id="leaderboard-tab" class="tab-content active">
+        <table class="lb-table"></table>
+      </div>
+      
+      <div id="statistics-tab" class="tab-content">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h4>Total Games</h4>
+            <div class="stat-value" id="totalGames">0</div>
+          </div>
+          <div class="stat-card">
+            <h4>Win Rate</h4>
+            <div class="stat-value" id="winRate">0%</div>
+          </div>
+          <div class="stat-card">
+            <h4>Current Streak</h4>
+            <div class="stat-value" id="currentStreak">0</div>
+          </div>
+          <div class="stat-card">
+            <h4>Best Streak</h4>
+            <div class="stat-value" id="bestStreak">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="achievements-tab" class="tab-content">
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </div>
+      
+      <div id="history-tab" class="tab-content">
+        <div class="game-history" id="gameHistory"></div>
+      </div>
+      
+      <div class="action-buttons">
+        <button class="clear-btn">Clear Data</button>
+        <button class="play-again-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="winSound" src="win-sound.mp3"></audio>
+  <audio id="drawSound" src="draw-sound.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
